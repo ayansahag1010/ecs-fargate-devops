@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cloud Health Monitoring Dashboard — Real-time incident detection, failure simulation, and self-healing observability.">
+    <title>Cloud Health Monitoring Dashboard | SelfHealCloud</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">SelfHeal<span class="logo-accent">Cloud</span></span>
+            </a>
+            <div class="nav-status">
+                <span class="live-dot" id="liveDot"></span>
+                <span class="live-text" id="liveText">Connecting...</span>
+            </div>
+            <div class="nav-links">
+                <a href="#overview" class="nav-link">Overview</a>
+                <a href="#metrics-section" class="nav-link">Metrics</a>
+                <a href="#alerts-section" class="nav-link">Alerts</a>
+                <a href="#simulate" class="nav-link">Simulate</a>
+                <a href="/health" class="nav-link nav-cta" target="_blank">Health API</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero / Overview Section -->
+    <header class="hero" id="overview">
+        <div class="hero-content">
+            <div class="hero-badge" id="heroBadge">
+                <span class="badge-dot"></span>
+                <span id="heroBadgeText">Initializing...</span>
+            </div>
+            <h1 class="hero-title">
+                Cloud Health
+                <span class="gradient-text">Monitoring</span>
+            </h1>
+            <p class="hero-subtitle">
+                Real-time incident detection, failure simulation, and self-healing observability 
+                — powered by AWS ECS Fargate with automated recovery.
+            </p>
+            <!-- Quick Stats Bar -->
+            <div class="quick-stats" id="quickStats">
+                <div class="qs-card">
+                    <div class="qs-icon qs-uptime">⏱️</div>
+                    <div class="qs-info">
+                        <span class="qs-value" id="qsUptime">--</span>
+                        <span class="qs-label">Uptime</span>
+                    </div>
+                </div>
+                <div class="qs-card">
+                    <div class="qs-icon qs-cpu">🔥</div>
+                    <div class="qs-info">
+                        <span class="qs-value" id="qsCpu">--%</span>
+                        <span class="qs-label">CPU</span>
+                    </div>
+                </div>
+                <div class="qs-card">
+                    <div class="qs-icon qs-mem">🧠</div>
+                    <div class="qs-info">
+                        <span class="qs-value" id="qsMem">--%</span>
+                        <span class="qs-label">Memory</span>
+                    </div>
+                </div>
+                <div class="qs-card">
+                    <div class="qs-icon qs-alerts">🔔</div>
+                    <div class="qs-info">
+                        <span class="qs-value" id="qsAlerts">0</span>
+                        <span class="qs-label">Alerts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Detailed Metrics Section -->
+    <section class="section" id="metrics-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Real-Time</span>
+                <h2 class="section-title">System <span class="gradient-text">Metrics</span></h2>
+                <p class="section-desc">Live resource utilization from the running container.</p>
+            </div>
+            <div class="metrics-grid">
+                <!-- CPU Card -->
+                <div class="m-card">
+                    <div class="m-card-header">
+                        <span class="m-card-title">CPU Utilization</span>
+                        <span class="m-card-badge" id="cpuBadge">--</span>
+                    </div>
+                    <div class="m-card-body">
+                        <div class="gauge-container">
+                            <svg class="gauge" viewBox="0 0 120 120">
+                                <circle class="gauge-bg" cx="60" cy="60" r="50" />
+                                <circle class="gauge-fill gauge-cpu" id="cpuGauge" cx="60" cy="60" r="50" />
+                            </svg>
+                            <div class="gauge-text" id="cpuGaugeText">0%</div>
+                        </div>
+                        <div class="m-details">
+                            <div class="m-row"><span>Cores</span><span id="cpuCores" class="mono">--</span></div>
+                            <div class="m-row"><span>Load (1m)</span><span id="cpuLoad1" class="mono">--</span></div>
+                            <div class="m-row"><span>Load (5m)</span><span id="cpuLoad5" class="mono">--</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Memory Card -->
+                <div class="m-card">
+                    <div class="m-card-header">
+                        <span class="m-card-title">Memory Usage</span>
+                        <span class="m-card-badge" id="memBadge">--</span>
+                    </div>
+                    <div class="m-card-body">
+                        <div class="gauge-container">
+                            <svg class="gauge" viewBox="0 0 120 120">
+                                <circle class="gauge-bg" cx="60" cy="60" r="50" />
+                                <circle class="gauge-fill gauge-mem" id="memGauge" cx="60" cy="60" r="50" />
+                            </svg>
+                            <div class="gauge-text" id="memGaugeText">0%</div>
+                        </div>
+                        <div class="m-details">
+                            <div class="m-row"><span>Total</span><span id="memTotal" class="mono">--</span></div>
+                            <div class="m-row"><span>Used</span><span id="memUsed" class="mono">--</span></div>
+                            <div class="m-row"><span>Free</span><span id="memFree" class="mono">--</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- System Info Card -->
+                <div class="m-card">
+                    <div class="m-card-header">
+                        <span class="m-card-title">System Info</span>
+                        <span class="m-card-badge m-card-badge-info" id="envBadge">--</span>
+                    </div>
+                    <div class="m-card-body">
+                        <div class="sys-icon-wrap">🐳</div>
+                        <div class="m-details">
+                            <div class="m-row"><span>Hostname</span><span id="sysHost" class="mono truncate">--</span></div>
+                            <div class="m-row"><span>Platform</span><span id="sysPlatform" class="mono">--</span></div>
+                            <div class="m-row"><span>Arch</span><span id="sysArch" class="mono">--</span></div>
+                            <div class="m-row"><span>Node.js</span><span id="sysNode" class="mono">--</span></div>
+                            <div class="m-row"><span>Uptime</span><span id="sysUptime" class="mono">--</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alerts Section -->
+    <section class="section section-dark" id="alerts-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Incidents</span>
+                <h2 class="section-title">Alert <span class="gradient-text">Feed</span></h2>
+                <p class="section-desc">Automated alerts from threshold monitoring and failure simulations.</p>
+            </div>
+            <div class="alerts-toolbar">
+                <div class="alert-summary">
+                    <span class="as-chip as-critical"><span id="countCritical">0</span> Critical</span>
+                    <span class="as-chip as-warning"><span id="countWarning">0</span> Warning</span>
+                    <span class="as-chip as-info"><span id="countInfo">0</span> Info</span>
+                </div>
+                <button class="btn btn-sm btn-outline" id="btnClearAlerts">Clear All</button>
+            </div>
+            <div class="alerts-list" id="alertsList">
+                <div class="alert-empty">No alerts yet — system is healthy ✅</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Failure Simulation Section -->
+    <section class="section" id="simulate">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Chaos Engineering</span>
+                <h2 class="section-title">Failure <span class="gradient-text">Simulation</span></h2>
+                <p class="section-desc">Trigger real production failures to demonstrate ECS self-healing capabilities.</p>
+            </div>
+            <div class="sim-grid">
+                <div class="sim-card sim-crash">
+                    <div class="sim-icon">💥</div>
+                    <h3>Simulate Crash</h3>
+                    <p>Triggers <code>process.exit(1)</code> — ECS detects health check failure and auto-launches a new container.</p>
+                    <div class="sim-meta">
+                        <span class="sim-tag sim-tag-danger">Destructive</span>
+                        <span class="sim-tag">Recovery: ~60s</span>
+                    </div>
+                    <button class="btn btn-danger" id="btnCrash">
+                        <span>Trigger Crash</span>
+                    </button>
+                </div>
+                <div class="sim-card sim-delay">
+                    <div class="sim-icon">⏱️</div>
+                    <h3>Simulate Delay</h3>
+                    <p>Introduces 8-10 second latency to simulate degraded performance and trigger latency alerts.</p>
+                    <div class="sim-meta">
+                        <span class="sim-tag sim-tag-warn">Non-Destructive</span>
+                        <span class="sim-tag">Duration: 8-10s</span>
+                    </div>
+                    <button class="btn btn-warning" id="btnDelay">
+                        <span>Trigger Delay</span>
+                    </button>
+                </div>
+                <div class="sim-card sim-memory">
+                    <div class="sim-icon">🧠</div>
+                    <h3>Memory Leak</h3>
+                    <p>Allocates ~50MB gradually to simulate a memory leak. Auto-cleans after 60 seconds.</p>
+                    <div class="sim-meta">
+                        <span class="sim-tag sim-tag-warn">Non-Destructive</span>
+                        <span class="sim-tag">Auto-cleanup: 60s</span>
+                    </div>
+                    <button class="btn btn-warning" id="btnMemLeak">
+                        <span>Trigger Leak</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Simulation Log -->
+            <div class="sim-log-container">
+                <div class="sim-log-header">
+                    <span>📋 Simulation Log</span>
+                    <button class="btn btn-sm btn-outline" id="btnClearLog">Clear</button>
+                </div>
+                <div class="sim-log" id="simLog">
+                    <div class="log-entry log-info">System ready — select a simulation above</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">SelfHeal<span class="logo-accent">Cloud</span></span>
+                </div>
+                <p class="footer-text">Self-Healing Cloud Monitoring Platform — AWS ECS Fargate • Terraform • GitHub Actions</p>
+                <div class="footer-links">
+                    <a href="/health" target="_blank">Health</a>
+                    <a href="/metrics" target="_blank">Metrics</a>
+                    <a href="/alerts" target="_blank">Alerts API</a>
+                    <a href="/api/info" target="_blank">API Info</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SelfHealCloud. Production-Grade Self-Healing Infrastructure.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // ═══════════════════════════════════════════════════════════
+    //  DASHBOARD ENGINE — Auto-refresh metrics & alerts
+    // ═══════════════════════════════════════════════════════════
+
+    const REFRESH_INTERVAL = 5000;
+    const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50
+
+    // ─── Navbar scroll ───
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ─── Mobile menu ───
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.querySelector('.nav-links');
+    mobileBtn.addEventListener('click', () => {
+        mobileBtn.classList.toggle('active');
+        navLinks.classList.toggle('active');
+    });
+
+    // ─── Smooth scroll ───
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                mobileBtn.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+    });
+
+    // ─── Set gauge value (0-100) ───
+    function setGauge(el, pct) {
+        const offset = GAUGE_CIRCUMFERENCE - (pct / 100) * GAUGE_CIRCUMFERENCE;
+        el.style.strokeDasharray = GAUGE_CIRCUMFERENCE;
+        el.style.strokeDashoffset = offset;
+    }
+
+    function getSeverityColor(pct) {
+        if (pct > 85) return '#ef4444';
+        if (pct > 60) return '#f59e0b';
+        return '#10b981';
+    }
+
+    // ─── Fetch Metrics ───
+    async function fetchMetrics() {
+        try {
+            const res = await fetch('/metrics');
+            const d = await res.json();
+
+            // Live status
+            document.getElementById('liveDot').className = 'live-dot live-ok';
+            document.getElementById('liveText').textContent = 'Live';
+            document.getElementById('heroBadge').className = 'hero-badge hero-badge-ok';
+            document.getElementById('heroBadgeText').textContent = 'All Systems Operational';
+
+            // Quick stats
+            document.getElementById('qsUptime').textContent = d.uptime.formatted;
+            document.getElementById('qsCpu').textContent = d.cpu.usagePercent + '%';
+            document.getElementById('qsMem').textContent = d.memory.usagePercent + '%';
+
+            // CPU gauge
+            const cpuPct = d.cpu.usagePercent;
+            setGauge(document.getElementById('cpuGauge'), cpuPct);
+            document.getElementById('cpuGaugeText').textContent = cpuPct + '%';
+            document.getElementById('cpuGauge').style.stroke = getSeverityColor(cpuPct);
+            document.getElementById('cpuBadge').textContent = cpuPct + '%';
+            document.getElementById('cpuBadge').className = 'm-card-badge' + (cpuPct > 80 ? ' badge-danger' : cpuPct > 60 ? ' badge-warn' : ' badge-ok');
+            document.getElementById('cpuCores').textContent = d.cpu.cores;
+            document.getElementById('cpuLoad1').textContent = d.cpu.loadAverage['1min'];
+            document.getElementById('cpuLoad5').textContent = d.cpu.loadAverage['5min'];
+
+            // Memory gauge
+            const memPct = d.memory.usagePercent;
+            setGauge(document.getElementById('memGauge'), memPct);
+            document.getElementById('memGaugeText').textContent = memPct + '%';
+            document.getElementById('memGauge').style.stroke = getSeverityColor(memPct);
+            document.getElementById('memBadge').textContent = memPct + '%';
+            document.getElementById('memBadge').className = 'm-card-badge' + (memPct > 85 ? ' badge-danger' : memPct > 70 ? ' badge-warn' : ' badge-ok');
+            document.getElementById('memTotal').textContent = d.memory.totalMB + ' MB';
+            document.getElementById('memUsed').textContent = d.memory.usedMB + ' MB';
+            document.getElementById('memFree').textContent = d.memory.freeMB + ' MB';
+
+            // System info
+            document.getElementById('envBadge').textContent = d.environment;
+            document.getElementById('sysHost').textContent = d.host.hostname;
+            document.getElementById('sysPlatform').textContent = d.host.platform;
+            document.getElementById('sysArch').textContent = d.host.arch;
+            document.getElementById('sysNode').textContent = d.host.nodeVersion;
+            document.getElementById('sysUptime').textContent = d.uptime.formatted;
+
+        } catch (err) {
+            document.getElementById('liveDot').className = 'live-dot live-err';
+            document.getElementById('liveText').textContent = 'Unreachable';
+            document.getElementById('heroBadge').className = 'hero-badge hero-badge-err';
+            document.getElementById('heroBadgeText').textContent = 'System Unreachable';
+        }
+    }
+
+    // ─── Fetch Alerts ───
+    async function fetchAlerts() {
+        try {
+            const res = await fetch('/alerts?limit=30');
+            const d = await res.json();
+
+            document.getElementById('qsAlerts').textContent = d.totalAlerts;
+            document.getElementById('countCritical').textContent = d.summary.critical;
+            document.getElementById('countWarning').textContent = d.summary.warning;
+            document.getElementById('countInfo').textContent = d.summary.info;
+
+            const list = document.getElementById('alertsList');
+            if (d.alerts.length === 0) {
+                list.innerHTML = '<div class="alert-empty">No alerts yet — system is healthy ✅</div>';
+                return;
+            }
+
+            list.innerHTML = d.alerts.map(a => `
+                <div class="alert-item alert-${a.severity}">
+                    <div class="alert-icon">${a.severity === 'critical' ? '🔴' : a.severity === 'warning' ? '🟡' : '🔵'}</div>
+                    <div class="alert-body">
+                        <div class="alert-title">${a.title}</div>
+                        <div class="alert-msg">${a.message}</div>
+                    </div>
+                    <div class="alert-time">${new Date(a.timestamp).toLocaleTimeString()}</div>
+                </div>
+            `).join('');
+        } catch (err) {
+            // silent
+        }
+    }
+
+    // ─── Simulation Buttons ───
+    function addLog(msg, type) {
+        const log = document.getElementById('simLog');
+        const entry = document.createElement('div');
+        entry.className = 'log-entry log-' + type;
+        entry.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        log.prepend(entry);
+        if (log.children.length > 50) log.removeChild(log.lastChild);
+    }
+
+    document.getElementById('btnCrash').addEventListener('click', async () => {
+        if (!confirm('⚠️ This will CRASH the container. ECS will auto-recover it. Proceed?')) return;
+        addLog('Triggering crash simulation...', 'error');
+        try {
+            const res = await fetch('/simulate/crash');
+            const d = await res.json();
+            addLog(`${d.message}`, 'error');
+            addLog(`Expected recovery: ${d.expectedRecovery}`, 'warn');
+        } catch (e) { addLog('Request failed — container may have already crashed', 'error'); }
+    });
+
+    document.getElementById('btnDelay').addEventListener('click', async () => {
+        addLog('Triggering delay simulation (8-10s)...', 'warn');
+        document.getElementById('btnDelay').disabled = true;
+        try {
+            const res = await fetch('/simulate/delay');
+            const d = await res.json();
+            addLog(`${d.message}`, 'warn');
+        } catch (e) { addLog('Delay simulation request failed', 'error'); }
+        document.getElementById('btnDelay').disabled = false;
+    });
+
+    document.getElementById('btnMemLeak').addEventListener('click', async () => {
+        addLog('Triggering memory leak simulation...', 'warn');
+        try {
+            const res = await fetch('/simulate/memory-leak');
+            const d = await res.json();
+            addLog(`${d.message}`, 'warn');
+            addLog(`Auto-cleanup in: ${d.autoCleanup}`, 'info');
+        } catch (e) { addLog('Memory leak simulation failed', 'error'); }
+    });
+
+    document.getElementById('btnClearAlerts').addEventListener('click', async () => {
+        await fetch('/alerts', { method: 'DELETE' });
+        addLog('All alerts cleared', 'info');
+        fetchAlerts();
+    });
+
+    document.getElementById('btnClearLog').addEventListener('click', () => {
+        document.getElementById('simLog').innerHTML = '<div class="log-entry log-info">Log cleared</div>';
+    });
+
+    // ─── Auto-refresh loop ───
+    fetchMetrics();
+    fetchAlerts();
+    setInterval(fetchMetrics, REFRESH_INTERVAL);
+    setInterval(fetchAlerts, REFRESH_INTERVAL);
+    </script>
+</body>
+</html>

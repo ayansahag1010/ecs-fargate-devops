@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log*
+.git
+.gitignore
+.github
+infra
+*.md
+.env
+.env.*
+.dockerignore
+Dockerfile
+.terraform
+*.tfstate*
+*.tfvars

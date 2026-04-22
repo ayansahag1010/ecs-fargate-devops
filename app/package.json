@@ -1,0 +1,14 @@
+{
+  "name": "ecs-fargate-selfhealing-app",
+  "version": "2.0.0",
+  "description": "Self-Healing Cloud Monitoring Platform — Incident Detection & Auto-Recovery on ECS Fargate",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "winston": "^3.11.0"
+  }
+}
